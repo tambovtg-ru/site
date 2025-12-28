@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Tambov — Biography</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Consolas, monospace;
+        }
+
+        body {
+            overflow: hidden;
+            background: #000;
+            color: #d0ffe6;
+        }
+
+        canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 0;
+        }
+
+        .overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.65);
+            z-index: 1;
+        }
+
+        .container {
+            position: relative;
+            z-index: 2;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .card {
+            background: rgba(5, 20, 20, 0.85);
+            border: 1px solid rgba(0, 255, 170, 0.3);
+            padding: 30px;
+            border-radius: 16px;
+            max-width: 600px;
+            width: 90%;
+            box-shadow: 0 0 40px rgba(0, 255, 170, 0.25);
+        }
+
+        h1 {
+            text-align: center;
+            color: #00ffb3;
+            margin-bottom: 4px;
+            letter-spacing: 2px;
+        }
+
+        h2 {
+            text-align: center;
+            font-weight: normal;
+            color: #00c6ff;
+            margin-bottom: 20px;
+            font-size: 15px;
+        }
+
+        .info p {
+            margin: 10px 0;
+            line-height: 1.6;
+        }
+
+        .info span {
+            color: #00ff9c;
+        }
+
+        .tg-btn {
+            display: block;
+            margin-top: 25px;
+            text-align: center;
+            padding: 12px;
+            background: linear-gradient(135deg, #00ff9c, #00c6ff);
+            color: #001010;
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .tg-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 20px rgba(0, 255, 200, 0.6);
+        }
+    </style>
+</head>
+<body>
+
+<canvas id="matrix"></canvas>
+<div class="overlay"></div>
+
+<div class="container">
+    <div class="card">
+        <h1>TAMBOV</h1>
+        <h2>Biography</h2>
+
+        <div class="info">
+            <p><span>Caste:</span> OSINT</p>
+            <p><span>Country:</span> Russia</p>
+            <p><span>Languages:</span> Russian, English</p>
+            <p><span>Note:</span> Playing on CS 1.6, Clash Royale, Minecraft</p>
+        </div>
+
+        <a class="tg-btn" href="https://t.me/pastorstvo" target="_blank">
+            TELEGRAM
+        </a>
+    </div>
+</div>
+
+<script>
+    const canvas = document.getElementById("matrix");
+    const ctx = canvas.getContext("2d");
+
+    function resize() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+    }
+    window.addEventListener("resize", resize);
+    resize();
+
+    const letters = "01アカサタナハマヤラワABCDEFGHIJKLMNOPQRSTUVWXYZ";
+    const fontSize = 16;
+    const columns = () => Math.floor(canvas.width / fontSize);
+    let drops = [];
+
+    function initDrops() {
+        drops = [];
+        for (let i = 0; i < columns(); i++) {
+            drops[i] = Math.random() * canvas.height;
+        }
+    }
+    initDrops();
+
+    function draw() {
+        ctx.fillStyle = "rgba(0, 0, 0, 0.08)";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        ctx.fillStyle = "#00ff9c";
+        ctx.font = fontSize + "px monospace";
+
+        for (let i = 0; i < drops.length; i++) {
+            const text = letters.charAt(Math.floor(Math.random() * letters.length));
+            ctx.fillText(text, i * fontSize, drops[i]);
+
+            if (drops[i] > canvas.height && Math.random() > 0.975) {
+                drops[i] = 0;
+            }
+            drops[i] += fontSize;
+        }
+    }
+
+    setInterval(draw, 33);
+</script>
+</body>
+</html>
